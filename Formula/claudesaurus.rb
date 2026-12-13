@@ -1,19 +1,19 @@
 class Claudesaurus < Formula
-  desc "Graphical Claude Code chat for terminals that draw images, such as Rex"
+  desc "Native Mac chat for local and remote Rex sessions"
   homepage "https://github.com/backyardbit/claudesaurus"
-  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.16.1/claudesaurus-0.16.1.tar.gz"
-  sha256 "30eff091e4000cfbd25e5b2339df38ef18f2dccd37ccd44a2b28a91d1ed697f8"
+  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.17.0/claudesaurus-0.17.0.tar.gz"
+  sha256 "71e827378f34386d4d0b7ee2657e0f2456064ef8e42a39804a0b11956bfea764"
   license "MIT"
 
   depends_on "node"
 
-  # Only the built app is installed here. Its runtime, PixelGUI's Electron and Claude Code, is
-  # made of signed programs that Homebrew would rewrite and re-sign, which stops them from
-  # starting on macOS. The app downloads them into the user's data folder on first run.
+  depends_on "python@3.14"
+
   def install
     libexec.install Dir["*"]
     (bin/"claudesaurus").write <<~SH
       #!/bin/bash
+      export PATH="#{Formula["python@3.14"].opt_libexec}/bin:$PATH"
       export CLAUDESAURUS_LAUNCHER="#{opt_bin}/claudesaurus"
       exec "#{Formula["node"].opt_bin}/node" "#{libexec}/bin/claudesaurus.mjs" "$@"
     SH
@@ -29,8 +29,9 @@ class Claudesaurus < Formula
       Claudesaurus uses your Claude Code login. If Claude Code is not logged in on this
       machine, run `claude` and then `/login` first.
 
-      Run `claudesaurus` in a terminal that draws images with the Kitty graphics protocol,
-      such as Rex, Ghostty or kitty.
+      Launch `claudesaurus` on a Mac running Rex. For a remote Linux host, run
+      `claudesaurus --setup` there, then `claudesaurus HOST` on your Mac.
+      The Mac launcher needs Accessibility permission to follow the active pane.
 
       In Rex, the first run (or `claudesaurus --setup`) adds two actions to the command palette,
       to open Claudesaurus in a horizontal or vertical split. They are loaded from a marked
