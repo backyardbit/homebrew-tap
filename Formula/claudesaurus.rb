@@ -1,19 +1,19 @@
 class Claudesaurus < Formula
-  desc "Native Mac chat for local and remote Rex sessions"
+  desc "Graphical Claude Code chat for terminals that draw images, such as Rex"
   homepage "https://github.com/backyardbit/claudesaurus"
-  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.17.11/claudesaurus-0.17.11.tar.gz"
-  sha256 "20cf8926fa198fdc66b47832df60239d120b800a1ec2e0a50aab38f55292bb23"
+  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.18.0/claudesaurus-0.18.0.tar.gz"
+  sha256 "2a7360ba1a6af990b9cb287bcc43d6a262fdef64733af3887af7c6433875a7c2"
   license "MIT"
 
   depends_on "node"
 
-  depends_on "python@3.14"
-
+  # Only the built app is installed here. Its runtime, PixelGUI's Electron and Claude Code, is
+  # made of signed programs that Homebrew would rewrite and re-sign, which stops them from
+  # starting on macOS. The app downloads them into the user's data folder on first run.
   def install
     libexec.install Dir["*"]
     (bin/"claudesaurus").write <<~SH
       #!/bin/bash
-      export PATH="#{Formula["python@3.14"].opt_libexec}/bin:$PATH"
       export CLAUDESAURUS_LAUNCHER="#{opt_bin}/claudesaurus"
       exec "#{Formula["node"].opt_bin}/node" "#{libexec}/bin/claudesaurus.mjs" "$@"
     SH
@@ -29,10 +29,8 @@ class Claudesaurus < Formula
       Claudesaurus uses your Claude Code login. If Claude Code is not logged in on this
       machine, run `claude` and then `/login` first.
 
-      Run `claudesaurus --setup` on the Mac and Linux host, then start `claudesaurus`
-      in either Rex pane. For a separate remote session, run `claudesaurus HOST` on the Mac.
-      Direct Linux launches use Rex Remote Control to open Claudesaurus Rex on the Mac.
-      The Mac launcher needs Accessibility permission to follow the active pane.
+      Run `claudesaurus` in a terminal that draws images with the Kitty graphics protocol,
+      such as Rex, Ghostty or kitty.
 
       In Rex, the first run (or `claudesaurus --setup`) adds two actions to the command palette,
       to open Claudesaurus in a horizontal or vertical split. They are loaded from a marked
