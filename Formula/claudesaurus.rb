@@ -1,8 +1,8 @@
 class Claudesaurus < Formula
   desc "Native Mac chat for local and remote Rex sessions"
   homepage "https://github.com/backyardbit/claudesaurus"
-  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.17.7/claudesaurus-0.17.7.tar.gz"
-  sha256 "33955de8769083deaa7ad2d693557ffa21ed8b8a7e72bd3c2be9f767de32ee29"
+  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.17.8/claudesaurus-0.17.8.tar.gz"
+  sha256 "c72108061109b1a964b93684c04ef384e9319b9689d2cee973271939f6408616"
   license "MIT"
 
   depends_on "node"
