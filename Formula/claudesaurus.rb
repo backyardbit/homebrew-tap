@@ -1,8 +1,8 @@
 class Claudesaurus < Formula
   desc "Native Mac chat for local and remote Rex sessions"
   homepage "https://github.com/backyardbit/claudesaurus"
-  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.17.10/claudesaurus-0.17.10.tar.gz"
-  sha256 "5033ecde941f75247fb30aa4a1efb61a0e48a4150dda99268563ade4ae2a1a5d"
+  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.17.11/claudesaurus-0.17.11.tar.gz"
+  sha256 "20cf8926fa198fdc66b47832df60239d120b800a1ec2e0a50aab38f55292bb23"
   license "MIT"
 
   depends_on "node"
@@ -29,8 +29,9 @@ class Claudesaurus < Formula
       Claudesaurus uses your Claude Code login. If Claude Code is not logged in on this
       machine, run `claude` and then `/login` first.
 
-      Launch `claudesaurus` on a Mac running Rex. For a remote Linux host, run
-      `claudesaurus --setup` there, then `claudesaurus HOST` on your Mac.
+      Run `claudesaurus --setup` on the Mac and Linux host, then start `claudesaurus`
+      in either Rex pane. For a separate remote session, run `claudesaurus HOST` on the Mac.
+      Direct Linux launches use Rex Remote Control to open Claudesaurus Rex on the Mac.
       The Mac launcher needs Accessibility permission to follow the active pane.
 
       In Rex, the first run (or `claudesaurus --setup`) adds two actions to the command palette,
