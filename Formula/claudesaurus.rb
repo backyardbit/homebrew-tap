@@ -1,8 +1,8 @@
 class Claudesaurus < Formula
   desc "Graphical Claude Code chat for terminals that draw images, such as Rex"
   homepage "https://github.com/backyardbit/claudesaurus"
-  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.18.6/claudesaurus-0.18.6.tar.gz"
-  sha256 "b93060d2f78a83496163307312e3fed30e80c6dd0195c061ff0b065afd72c3ef"
+  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.18.7/claudesaurus-0.18.7.tar.gz"
+  sha256 "74cc61ae72e229eaa9dd34f253956fda321aaf7efa3cce1bb60b06de932b69c3"
   license "MIT"
 
   depends_on "node"
