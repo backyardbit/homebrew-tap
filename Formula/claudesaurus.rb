@@ -1,8 +1,8 @@
 class Claudesaurus < Formula
   desc "Graphical Claude Code chat for terminals that draw images, such as Rex"
   homepage "https://github.com/backyardbit/claudesaurus"
-  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.18.11/claudesaurus-0.18.11.tar.gz"
-  sha256 "2fcb255f295e9d3eec696cf489f680751c1ef4987526d1950a18f13923650561"
+  url "https://github.com/backyardbit/claudesaurus/releases/download/v0.19.0/claudesaurus-0.19.0.tar.gz"
+  sha256 "a05d645e7f278793bb0f715240cc628cc624279fe6982f48ce026a0cd50269aa"
   license "MIT"
 
   depends_on "node"
@@ -32,8 +32,8 @@ class Claudesaurus < Formula
       Run `claudesaurus` in a terminal that draws images with the Kitty graphics protocol,
       such as Rex, Ghostty or kitty.
 
-      In Rex, the first run (or `claudesaurus --setup`) adds two actions to the command palette,
-      to open Claudesaurus in a horizontal or vertical split. They are loaded from a marked
+      In Rex, the first run (or `claudesaurus --setup`) adds actions to the command palette,
+      to start a thread in a project tab or open a split. They are loaded from a marked
       block in ~/.config/rex/init.lua. To take them out, run:
         claudesaurus --remove-rex-actions
     EOS
